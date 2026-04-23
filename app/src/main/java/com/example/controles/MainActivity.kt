@@ -26,7 +26,6 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
 
-    // ViewModel conectado a la Activity
     private val viewModel: MainViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -42,16 +41,13 @@ class MainActivity : AppCompatActivity() {
             insets
         }
 
-        // Mostrar valor inicial
         actualizarUI()
 
-        // Botón incrementar
         binding.button3.setOnClickListener {
             viewModel.contador += 1
             actualizarUI()
         }
 
-        // (Opcional) mostrar URL de repo
         binding.button3.setOnLongClickListener {
             Toast.makeText(
                 this,
